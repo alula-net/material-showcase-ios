@@ -573,15 +573,11 @@ extension MaterialShowcase {
         yPosition = (backgroundView.frame.size.height/2) - TEXT_CENTER_OFFSET - instructionView.frame.height
       }
     } else {
-      width = containerView.frame.size.width - (xPosition*2)
-      if backgroundView.frame.center.x - targetHolderRadius < 0 {
-        width = width - abs(backgroundView.frame.origin.x)
-      } else if (backgroundView.frame.center.x + targetHolderRadius >
-        UIScreen.main.bounds.width) {
-        width = width - abs(backgroundView.frame.origin.x)
-        xPosition = xPosition + abs(backgroundView.frame.origin.x)
-      }
-      
+      // Reverted to 0.7.1's simple full-width-minus-margins for iPhone. The 0.7.3+
+      // edge-clamping squished text into a narrow column when the target was near a
+      // screen edge (corner nav buttons in particular).
+      width = containerView.frame.size.width - (xPosition * 2)
+
       //Updates horizontal parameters
       instructionView.frame = CGRect(x: xPosition,
                                      y: instructionView.frame.origin.y,
